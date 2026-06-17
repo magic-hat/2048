@@ -14,8 +14,9 @@ val keystorePropsFile = rootProject.file("keystore.properties")
 val keystoreProps = Properties().apply {
     if (keystorePropsFile.exists()) FileInputStream(keystorePropsFile).use { load(it) }
 }
+// providers.environmentVariable is configuration-cache-correct (unlike a raw System.getenv).
 fun signingInput(propKey: String, envKey: String): String? =
-    keystoreProps.getProperty(propKey) ?: System.getenv(envKey)
+    keystoreProps.getProperty(propKey) ?: providers.environmentVariable(envKey).orNull
 
 val signStoreFile = signingInput("storeFile", "KEYSTORE_FILE")
 val signStorePassword = signingInput("storePassword", "KEYSTORE_PASSWORD")
@@ -23,6 +24,25 @@ val signKeyAlias = signingInput("keyAlias", "KEY_ALIAS")
 val signKeyPassword = signingInput("keyPassword", "KEY_PASSWORD")
 val hasReleaseSigning = signStoreFile != null && signStorePassword != null &&
     signKeyAlias != null && signKeyPassword != null
+
+// Versioning: CI passes the release version from the git tag via -PappVersionName=X.Y.Z.
+// versionCode is derived from semver so it always increases (minor & patch each up to 999).
+// Local builds with no override default to 1.0.
+val appVersionName = (project.findProperty("appVersionName") as String?)?.removePrefix("v") ?: "1.0"
+val appVersionCode = run {
+    val parts = appVersionName.split(".")
+    require(parts.size in 2..3 && parts.all { it.toIntOrNull() != null }) {
+        "appVersionName must be MAJOR.MINOR[.PATCH] with numeric parts (got '$appVersionName')"
+    }
+    val major = parts[0].toInt()
+    val minor = parts[1].toInt()
+    val patch = parts.getOrNull(2)?.toInt() ?: 0
+    require(major in 0..2099 && minor in 0..999 && patch in 0..999) {
+        "version parts out of range — major 0-2099, minor/patch 0-999 (got '$appVersionName')"
+    }
+    // Monotonic, and stays under Android's 2,100,000,000 versionCode ceiling.
+    maxOf(1, major * 1_000_000 + minor * 1_000 + patch)
+}
 
 android {
     namespace = "com.jameshunter.twentyfortyeight"
@@ -32,8 +52,8 @@ android {
         applicationId = "com.jameshunter.twentyfortyeight"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
     }
 
     if (hasReleaseSigning) {
