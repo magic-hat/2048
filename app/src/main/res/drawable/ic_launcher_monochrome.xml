@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Single-color silhouette for themed (Material You monochrome) icons; system tints it. -->
+    <path android:fillColor="#FFFFFF" android:pathData="M24,24 h28 v28 h-28 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M56,24 h28 v28 h-28 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M24,56 h28 v28 h-28 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M56,56 h28 v28 h-28 Z" />
+</vector>

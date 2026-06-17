@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+.idea/
+.DS_Store
+captures/
+.cxx/
+*.iml
+
+# Release artifacts & local tooling output (not source)
+*.apk
+*.aab
+shots/
+.claudex/

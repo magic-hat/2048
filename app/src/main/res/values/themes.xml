@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Lightweight activity theme. Compose draws all real UI; this only controls the cold-start
+      window background (dark, so there is no white flash) and transparent system bars for
+      edge-to-edge. Based on the platform Material theme to avoid pulling in the Material
+      Components XML library — keeps the dependency set minimal.
+    -->
+    <style name="Theme.App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

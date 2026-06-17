@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 2x2 grid of tiles, brighter toward the bottom-right, echoing the dark grayscale board. -->
+    <path android:fillColor="#41414A" android:pathData="M24,24 h28 v28 h-28 Z" />
+    <path android:fillColor="#6A6A73" android:pathData="M56,24 h28 v28 h-28 Z" />
+    <path android:fillColor="#9A9AA4" android:pathData="M24,56 h28 v28 h-28 Z" />
+    <path android:fillColor="#EDEDF2" android:pathData="M56,56 h28 v28 h-28 Z" />
+</vector>

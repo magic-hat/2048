@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window background used as a lightweight, no-flash splash matching the dark theme. -->
+    <color name="app_background">#0F0F10</color>
+    <color name="ic_launcher_background">#0F0F10</color>
+</resources>
