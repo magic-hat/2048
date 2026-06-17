@@ -78,6 +78,16 @@ jobs:
           fi
           echo "Signature valid and signer identity confirmed."
 
+      - name: Assert baseline profile is embedded
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          if unzip -l "$APK" | grep -q "assets/dexopt/baseline.prof"; then
+            echo "Baseline profile embedded (consumed from committed src, no device needed)."
+          else
+            echo "::error::Baseline profile missing from release APK (assets/dexopt/baseline.prof)"
+            exit 1
+          fi
+
       - name: Stage artifacts
         run: |
           mkdir -p dist

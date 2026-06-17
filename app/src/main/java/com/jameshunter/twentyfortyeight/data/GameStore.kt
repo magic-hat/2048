@@ -15,6 +15,11 @@ class GameStore(context: Context) {
 
     fun loadBest(): Int = prefs.getInt(KEY_BEST, 0)
 
+    fun loadStats(): Stats {
+        val raw = prefs.getString(KEY_STATS, null) ?: return Stats()
+        return Stats.parse(raw)
+    }
+
     fun loadState(): GameState? {
         val raw = prefs.getString(KEY_BOARD, null) ?: return null
         return runCatching {
@@ -28,11 +33,12 @@ class GameStore(context: Context) {
         }.getOrNull()
     }
 
-    /** Async write (apply); callers offload to a background dispatcher. */
-    fun save(state: GameState) {
+    /** Async write (apply); callers offload to a background dispatcher. Board + stats in one write. */
+    fun save(state: GameState, stats: Stats) {
         prefs.edit()
             .putString(KEY_BOARD, serialize(state))
             .putInt(KEY_BEST, state.best)
+            .putString(KEY_STATS, stats.serialize())
             .apply()
     }
 
@@ -48,5 +54,6 @@ class GameStore(context: Context) {
         const val PREFS = "game"
         const val KEY_BEST = "best"
         const val KEY_BOARD = "board"
+        const val KEY_STATS = "stats"
     }
 }

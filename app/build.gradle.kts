@@ -5,6 +5,7 @@ plugins {
     // AGP 9 provides built-in Kotlin support; no separate kotlin.android plugin.
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("androidx.baselineprofile")
 }
 
 // Release signing credentials come from a local keystore.properties (dev, kept out of VCS) or,
@@ -102,6 +103,9 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
+    // Installs the baseline profile at runtime for faster cold start.
+    implementation("androidx.profileinstaller:profileinstaller:1.4.1")
+    baselineProfile(project(":baselineprofile"))
 
     testImplementation("junit:junit:4.13.2")
 }

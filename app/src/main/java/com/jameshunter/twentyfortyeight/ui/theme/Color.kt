@@ -23,8 +23,14 @@ fun tileColor(value: Int): Color = when (value) {
     512 -> Color(0xFFC2C2CC)
     1024 -> Color(0xFFD8D8E0)
     2048 -> Color(0xFFEDEDF2)
-    else -> Color(0xFFFFFFFF)
+    // Grayscale tops out near-white at 2048, so end-game tiles take a deepening cool tint
+    // to stay distinguishable while remaining calm.
+    4096 -> Color(0xFFCDD7EA)
+    8192 -> Color(0xFFAEC0E4)
+    16384 -> Color(0xFF8FA8DE)
+    32768 -> Color(0xFF6F90D8)
+    else -> Color(0xFF5078D0) // 65536+
 }
 
-/** Flip digit color to dark once tiles get bright enough to keep contrast. */
-fun tileTextColor(value: Int): Color = if (value >= 128) TextDark else TextLight
+/** Dark digits on the bright/light tiles; light digits on dark and on the deep-blue end-game tiles. */
+fun tileTextColor(value: Int): Color = if (value in 128..16384) TextDark else TextLight
