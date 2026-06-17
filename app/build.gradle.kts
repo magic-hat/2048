@@ -7,11 +7,22 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Optional release signing: only wired up if keystore.properties exists (kept out of VCS).
+// Release signing credentials come from a local keystore.properties (dev, kept out of VCS) or,
+// in CI, from environment variables backed by encrypted GitHub Actions secrets. Release builds
+// are signed only when all four values are present; otherwise the build is simply unsigned.
 val keystorePropsFile = rootProject.file("keystore.properties")
 val keystoreProps = Properties().apply {
     if (keystorePropsFile.exists()) FileInputStream(keystorePropsFile).use { load(it) }
 }
+fun signingInput(propKey: String, envKey: String): String? =
+    keystoreProps.getProperty(propKey) ?: System.getenv(envKey)
+
+val signStoreFile = signingInput("storeFile", "KEYSTORE_FILE")
+val signStorePassword = signingInput("storePassword", "KEYSTORE_PASSWORD")
+val signKeyAlias = signingInput("keyAlias", "KEY_ALIAS")
+val signKeyPassword = signingInput("keyPassword", "KEY_PASSWORD")
+val hasReleaseSigning = signStoreFile != null && signStorePassword != null &&
+    signKeyAlias != null && signKeyPassword != null
 
 android {
     namespace = "com.jameshunter.twentyfortyeight"
@@ -25,13 +36,13 @@ android {
         versionName = "1.0"
     }
 
-    if (keystorePropsFile.exists()) {
+    if (hasReleaseSigning) {
         signingConfigs {
             create("release") {
-                storeFile = file(keystoreProps.getProperty("storeFile"))
-                storePassword = keystoreProps.getProperty("storePassword")
-                keyAlias = keystoreProps.getProperty("keyAlias")
-                keyPassword = keystoreProps.getProperty("keyPassword")
+                storeFile = file(signStoreFile!!)
+                storePassword = signStorePassword
+                keyAlias = signKeyAlias
+                keyPassword = signKeyPassword
             }
         }
     }
@@ -44,7 +55,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            if (keystorePropsFile.exists()) {
+            if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
