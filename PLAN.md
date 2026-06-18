@@ -147,7 +147,7 @@ app/src/test/java/.../GameEngineTest.kt   JVM unit tests for the engine
   `~/.gradle/wrapper/dists/`. Use that cached `gradle` binary once to generate the wrapper
   (`gradlew`, `gradle-wrapper.jar`, properties pinned to 9.2.1). Thereafter build only via
   `./gradlew` with `JAVA_HOME=<Android Studio JBR 21>`.
-- `local.properties` → `sdk.dir=/Users/james/Library/Android/sdk` (gitignored).
+- `local.properties` → `sdk.dir=$HOME/Library/Android/sdk` (gitignored).
 - **Release signing:** generate an RSA keystore with `keytool` (JBR), store it outside VCS;
   `keystore.properties` (gitignored) holds path + passwords; `app/build.gradle.kts` wires the
   `release` signingConfig from it.
